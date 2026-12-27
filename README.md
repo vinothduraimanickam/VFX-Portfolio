@@ -45,7 +45,7 @@ In VS Code, save after editing. On GitHub, open a file, choose the pencil, edit 
 - **Projects** — edit [data/projects.json](data/projects.json). Array order controls the grid and previous/next navigation. Keep each id unique and stable so shared URLs still work. Check release years, studio names and roles before sending to recruiters. The supplied list is preserved as entered.
 - **Skills** — edit [data/skills.json](data/skills.json). The icon field names an SVG in `assets/icons/` without the extension. Replace the supplied monochrome symbols with your preferred local logos if desired.
 - **Experience** — edit [data/experience.json](data/experience.json) in chronological order. A period containing “Present” receives the current position highlight.
-- **Statistics** — search for `data-value=""` in [index.html](index.html). Type a whole number inside the quotes for each confirmed statistic. Blank means a dash. Projects counts the entries in the projects file automatically.
+- **Statistics and filters** — set each project’s `category` in `data/projects.json` to `Domestic` or `International`. The showreel counters always count the full list. Experience updates by calendar month from March 2023 in Indian time.
 - **Contact and social icons** — at the top of [js/main.js](js/main.js), fill in the quoted strings in `contact`. Use an email address, phone with country code, location text and full https:// social profile URLs. Leave private fields blank. The header, footer and contact section update from those values.
 - **Colors and type** — see [css/variables.css](css/variables.css). For animation preferences use the device's reduced motion setting.
 

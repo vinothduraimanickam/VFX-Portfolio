@@ -996,3 +996,25 @@ dialog::backdrop {
   height: 1px;
   background: linear-gradient(90deg, var(--edge), transparent);
 }
+
+#filters {
+  display: flex;
+  gap: .55em;
+  flex-wrap: wrap;
+  margin-bottom: 1.5em;
+}
+#filters button {
+  padding: .55em .95em;
+  font: clamp(16px, 1.15vw, 24px) var(--head);
+  letter-spacing: .045em;
+  border-radius: 4px;
+  border: 1px solid var(--edge);
+  min-height: 44px;
+}
+#filters button:hover { border-color: var(--gold); }
+#filters button[aria-pressed="true"] { background: var(--gold); color: var(--bg); }
+.stats #tenure { font-size: 1.8em; white-space: nowrap; }
+@media (max-width: 480px) {
+  #filters { gap: 5px; }
+  #filters button { font-size: 14px; padding-inline: .42em; flex: auto; }
+}

@@ -41,6 +41,7 @@ function summary(project, full = false) {
   title.id = 'project-heading';
   const facts = make('dl', '', 'facts');
   for (const [name, value] of [
+    ['Category', project.category],
     ['Role', project.role],
     ['Company', project.company],
     [full ? 'Overview' : 'Description', project.description || 'Project notes coming soon.'],
@@ -90,6 +91,28 @@ function showGrid(projects, grid) {
       closeButton.focus();
     }
   };
+  const filters = document.querySelector('#filters');
+  const groups = ['All', 'Domestic', 'International'];
+  const counts = Object.fromEntries(groups.map(group => [
+    group, projects.filter(p => group === 'All' || p.category === group).length,
+  ]));
+  for (const group of groups) {
+    const filter = make('button', group + ' (' + counts[group] + ')');
+    filter.setAttribute('aria-controls', 'posters');
+    filter.setAttribute('aria-pressed', String(group === 'All'));
+    filter.onclick = () => {
+      for (const option of filters.children) option.setAttribute('aria-pressed', String(option === filter));
+      const years = new Set();
+      for (const card of grid.querySelectorAll('.poster')) {
+        card.hidden = group !== 'All' && card.dataset.category !== group;
+        if (!card.hidden) years.add(card.dataset.year);
+      }
+      for (const heading of grid.querySelectorAll('.project-year')) {
+        heading.hidden = !years.has(heading.textContent);
+      }
+    };
+    filters.append(filter);
+  }
   let year;
   for (const project of projects) {
     if (project.year !== year) {
@@ -100,6 +123,9 @@ function showGrid(projects, grid) {
     }
     const button = make('button', '', 'poster');
     button.setAttribute('aria-haspopup', 'dialog');
+    button.dataset.category = project.category;
+    button.dataset.year = String(project.year);
+    button.setAttribute('aria-label', [project.title, project.year, project.category].join(', '));
     poster(button, project, true);
     const caption = make('span', project.title, 'caption');
     caption.append(make('small', project.year));
@@ -116,7 +142,7 @@ function showGrid(projects, grid) {
     grid.append(button);
   }
   reveal(grid.children);
-  initCounters(projects.length);
+  initCounters(counts);
 }
 
 async function showDetail(projects, detail) {

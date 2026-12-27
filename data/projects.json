@@ -11,7 +11,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "gdn",
@@ -25,7 +26,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "karuppu",
@@ -39,7 +41,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "mortal-kombat-2",
@@ -53,7 +56,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "International"
   },
   {
     "id": "bad-boy-karthick",
@@ -67,7 +71,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "kantara-a-legend-chapter-1",
@@ -81,7 +86,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "madharasi",
@@ -95,7 +101,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "coolie",
@@ -109,7 +116,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "thug-life",
@@ -123,7 +131,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "maaman",
@@ -137,7 +146,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "gangers",
@@ -151,7 +161,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "test",
@@ -165,7 +176,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "suzhal-season-2",
@@ -179,7 +191,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "chhaava",
@@ -193,7 +206,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "game-changer",
@@ -207,7 +221,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "pushpa-2-the-rule",
@@ -221,7 +236,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "star-wars-the-acolyte",
@@ -235,7 +251,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "International"
   },
   {
     "id": "the-fall-guy",
@@ -249,7 +266,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "International"
   },
   {
     "id": "the-village",
@@ -263,7 +281,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "leo",
@@ -277,7 +296,8 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "Domestic"
   },
   {
     "id": "spy-kids-armageddon",
@@ -291,6 +311,7 @@
     "responsibilities": [],
     "software": [],
     "gallery": [],
-    "videos": []
+    "videos": [],
+    "category": "International"
   }
 ]
