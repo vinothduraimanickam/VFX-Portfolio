@@ -74,7 +74,7 @@ export async function addVideo(parent, path, label) {
 }
 
 export async function readData(file) {
-  const response = await fetch('data/' + file + '.json');
+  const response = await fetch('data/' + file + '.json?v=credits21', { cache: 'no-cache' });
   if (!response.ok) throw new Error(file);
   return response.json();
 }

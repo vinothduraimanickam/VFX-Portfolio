@@ -1,6 +1,6 @@
-import { readData, make, image, addVideo } from './media.js';
+import { readData, make, image, addVideo } from './media.js?v=credits21';
 import { onView, reveal } from './animations.js';
-import { initCounters } from './counter.js';
+import { initCounters } from './counter.js?v=credits21';
 
 function poster(parent, project, isCard = false) {
   const matte = make('span', '', 'placeholder');
