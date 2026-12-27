@@ -45,6 +45,7 @@ function summary(project, full = false) {
     ['Company', project.company],
     [full ? 'Overview' : 'Description', project.description || 'Project notes coming soon.'],
   ]) {
+    if (!value) continue;
     const item = make('div');
     item.append(make('dt', name), make('dd', value));
     facts.append(item);
@@ -89,7 +90,14 @@ function showGrid(projects, grid) {
       closeButton.focus();
     }
   };
+  let year;
   for (const project of projects) {
+    if (project.year !== year) {
+      year = project.year;
+      const heading = make('h3', year, 'project-year');
+      heading.id = 'year-' + year;
+      grid.append(heading);
+    }
     const button = make('button', '', 'poster');
     button.setAttribute('aria-haspopup', 'dialog');
     poster(button, project, true);
@@ -120,7 +128,7 @@ async function showDetail(projects, detail) {
     return;
   }
   document.title = project.title + ' | Vinoth Duraimanickam';
-  const description = [project.title, project.year, project.role, project.company].join(' · ');
+  const description = [project.title, project.year, project.role, project.company].filter(Boolean).join(' · ');
   document.querySelector('meta[name="description"]').content = description;
   document.querySelector('[property="og:title"]').content = document.title;
   document.querySelector('[property="og:description"]').content = description;
@@ -173,6 +181,8 @@ export async function initProjects() {
   const detail = document.querySelector('#detail');
   try {
     const projects = await readData('projects');
+    // Stable sort keeps the original order within each release year.
+    projects.sort((a, b) => b.year - a.year);
     if (grid) showGrid(projects, grid);
     else await showDetail(projects, detail);
   } catch {

@@ -978,3 +978,21 @@ dialog::backdrop {
   font: 1.2em var(--head);
   letter-spacing: 0.05em;
 }
+
+.project-year {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  font-size: clamp(26px, 2.3vw, 44px);
+  scroll-margin-top: 1rem;
+}
+.project-year:not(:first-child) {
+  margin-top: clamp(18px, 2vw, 42px);
+}
+.project-year::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--edge), transparent);
+}

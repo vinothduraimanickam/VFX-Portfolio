@@ -278,5 +278,19 @@
     "software": [],
     "gallery": [],
     "videos": []
+  },
+  {
+    "id": "octopus",
+    "title": "OCTOPUS",
+    "year": 2026,
+    "role": "",
+    "company": "",
+    "poster": "assets/posters/octopus.jpg",
+    "credit": "assets/credit/octopus.jpg",
+    "description": "",
+    "responsibilities": [],
+    "software": [],
+    "gallery": [],
+    "videos": []
   }
 ]
