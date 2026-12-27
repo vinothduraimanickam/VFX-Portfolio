@@ -1026,3 +1026,30 @@ dialog::backdrop {
   #contacts { align-items: stretch; }
   #contacts .network { width: 100%; }
 }
+
+/* Keep the two-line wordmark unchanged. Frame the transparent 2048px logo canvas. */
+.brand {
+  position: relative;
+  padding-left: 2.42em;
+}
+.brand-mark {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  height: 1.5em;
+  width: 2.01em;
+  overflow: hidden;
+}
+.brand-mark img {
+  position: absolute;
+  width: 3.255em;
+  max-width: none;
+  height: auto;
+  left: -.624em;
+  top: -.878em;
+}
+@media (min-width: 1024px) and (max-width: 1140px) {
+  .bar #navigation { gap: 1.1vw; }
+  .bar .socials a { width: 34px; }
+}
