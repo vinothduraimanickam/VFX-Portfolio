@@ -12,7 +12,6 @@ const contact = {
   linkedin: 'https://www.linkedin.com/in/vinothduraimanickam/',
 };
 const reelPath = 'assets/showreel/showreel.mp4';
-const resumePath = 'assets/resume/resume.pdf';
 
 function initNavigation() {
   const bar = document.querySelector('header');
@@ -53,7 +52,7 @@ function initNavigation() {
     const hash = location.hash.slice(1);
     if (
       bottom &&
-      ['contact', 'resume', 'about'].includes(hash) &&
+      ['contact', 'about'].includes(hash) &&
       document.getElementById(hash).getBoundingClientRect().top >= 0
     )
       id = hash;
@@ -149,29 +148,6 @@ async function initReel() {
     play.hidden = cover.hidden = status.hidden = true;
   };
 }
-async function initResume() {
-  try {
-    if (!(await fetch(resumePath, { method: 'HEAD' })).ok) return;
-  } catch { return; }
-  document.querySelectorAll('.download,#open-pdf').forEach((a) => {
-    a.href = resumePath;
-    a.hidden = false;
-    if (a.classList.contains('download')) a.download = 'Vinoth-Duraimanickam-Resume.pdf';
-  });
-  const preview = document.querySelector('#preview');
-  onView(
-    preview,
-    () => {
-      const pdf = make('object', 'Use Open Resume to view the PDF on this device.');
-      pdf.type = 'application/pdf';
-      pdf.data = resumePath + '#view=FitH';
-      pdf.setAttribute('aria-label', 'Resume PDF preview');
-      preview.replaceChildren(pdf);
-    },
-    '300px',
-  );
-}
-
 async function fillSection(selector, file, render) {
   const target = document.querySelector(selector);
   try {
@@ -205,9 +181,8 @@ initNavigation();
 const credits = initProjects();
 if (document.querySelector('.hero')) {
   animateHome();
-  reveal(document.querySelectorAll('section h2,.reel-row,.bio,.resume-box'));
+  reveal(document.querySelectorAll('section h2,.reel-row,.bio'));
   initReel();
-  initResume();
   Promise.all([
     credits,
     initGallery(),

@@ -29,7 +29,7 @@ Only publish material you have permission to show. Files and their history in th
 | `assets/breakdowns/<category>-after.jpg` | Finished frame with matching dimensions and framing. |
 | `assets/breakdowns/<category>.mp4` | Optional breakdown video. Also works by itself. |
 | `assets/profile/profile.webp` | Portrait. Keep your face near the center for small screens. |
-| `assets/resume/resume.pdf` | Public resume. Adding it enables preview, open and download. Some mobile browsers require opening the PDF separately. |
+| `assets/resume/resume.pdf` | Replace this file to update the Download Resume button at the top of the homepage. |
 
 For example, upload `assets/posters/madharasi.jpg` and optionally `assets/credit/madharasi.jpg`. See [projects.json](data/projects.json) for every exact name. A folder's `.gitkeep` just keeps that folder in Git. You can leave it in place.
 
