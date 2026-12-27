@@ -1,5 +1,19 @@
 [
   {
+    "id": "octopus",
+    "title": "OCTOPUS",
+    "year": 2026,
+    "role": "",
+    "company": "",
+    "poster": "assets/posters/octopus.jpg",
+    "credit": "assets/credit/octopus.jpg",
+    "description": "",
+    "responsibilities": [],
+    "software": [],
+    "gallery": [],
+    "videos": []
+  },
+  {
     "id": "gdn",
     "title": "GDN",
     "year": 2026,
@@ -43,7 +57,7 @@
   },
   {
     "id": "bad-boy-karthick",
-    "title": "BAD BOY KARTHICK",
+    "title": "BAD BOY KARTHIK",
     "year": 2026,
     "role": "Prep/Paint Artist",
     "company": "Freelance",
@@ -71,7 +85,7 @@
   },
   {
     "id": "madharasi",
-    "title": "MADHARASI",
+    "title": "MADHARAASI",
     "year": 2025,
     "role": "Prep/Paint Artist",
     "company": "Freelance",
@@ -155,7 +169,7 @@
   },
   {
     "id": "suzhal-season-2",
-    "title": "SUZHAL SEASON 2",
+    "title": "SUZHAL - THE VORTEX - SEASON 2",
     "year": 2025,
     "role": "Compositing Artist",
     "company": "iGene Media Solutions Pvt Ltd",
@@ -212,7 +226,7 @@
   {
     "id": "star-wars-the-acolyte",
     "title": "STAR WARS: THE ACOLYTE",
-    "year": 2026,
+    "year": 2024,
     "role": "Prep/Paint Artist",
     "company": "iGene Media Solutions Pvt Ltd",
     "poster": "assets/posters/star-wars-the-acolyte.jpg",
@@ -226,7 +240,7 @@
   {
     "id": "the-fall-guy",
     "title": "THE FALL GUY",
-    "year": 2026,
+    "year": 2024,
     "role": "Prep/Paint Artist",
     "company": "iGene Media Solutions Pvt Ltd",
     "poster": "assets/posters/the-fall-guy.jpg",
@@ -240,7 +254,7 @@
   {
     "id": "the-village",
     "title": "THE VILLAGE",
-    "year": 2026,
+    "year": 2023,
     "role": "Prep/Paint Artist",
     "company": "iGene Media Solutions Pvt Ltd",
     "poster": "assets/posters/the-village.jpg",
@@ -252,23 +266,9 @@
     "videos": []
   },
   {
-    "id": "spy-kids-armageddon",
-    "title": "SPY KIDS: ARMAGEDDON",
-    "year": 2026,
-    "role": "Prep/Paint Artist",
-    "company": "iGene Media Solutions Pvt Ltd",
-    "poster": "assets/posters/spy-kids-armageddon.jpg",
-    "credit": "assets/credit/spy-kids-armageddon.jpg",
-    "description": "",
-    "responsibilities": [],
-    "software": [],
-    "gallery": [],
-    "videos": []
-  },
-  {
     "id": "leo",
     "title": "LEO",
-    "year": 2026,
+    "year": 2023,
     "role": "Prep/Paint Artist",
     "company": "iGene Media Solutions Pvt Ltd",
     "poster": "assets/posters/leo.jpg",
@@ -280,13 +280,13 @@
     "videos": []
   },
   {
-    "id": "octopus",
-    "title": "OCTOPUS",
-    "year": 2026,
-    "role": "",
-    "company": "",
-    "poster": "assets/posters/octopus.jpg",
-    "credit": "assets/credit/octopus.jpg",
+    "id": "spy-kids-armageddon",
+    "title": "SPY KIDS: ARMAGEDDON",
+    "year": 2023,
+    "role": "Prep/Paint Artist",
+    "company": "iGene Media Solutions Pvt Ltd",
+    "poster": "assets/posters/spy-kids-armageddon.jpg",
+    "credit": "assets/credit/spy-kids-armageddon.jpg",
     "description": "",
     "responsibilities": [],
     "software": [],
