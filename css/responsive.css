@@ -197,28 +197,9 @@
     width: min(100%, 320px);
     aspect-ratio: 1;
   }
-  .visuals,
-  .extras,
-  #adjacent {
+  .visuals {
     gap: 10px;
-  }
-  .visuals > *,
-  #detail .visuals > * {
-    min-height: clamp(150px, 44vw, 285px);
-  }
-  .visuals > :only-child,
-  #detail .visuals > :only-child {
-    min-height: clamp(230px, 70vw, 400px);
-  }
-  .visuals .credit {
-    flex: 1.38;
-  }
-  .extras,
-  #detail .facts {
-    grid-template-columns: 1fr;
-  }
-  .facts div:last-child {
-    grid-column: auto;
+    margin-bottom: 1em;
   }
   .actions {
     gap: 10px;

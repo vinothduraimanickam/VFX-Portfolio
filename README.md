@@ -1,6 +1,6 @@
 # Vinoth Duraimanickam · VFX Portfolio
 
-[Open the portfolio](https://vinothduraimanickam.github.io/VFX-Portfolio/) · [Example project page](https://vinothduraimanickam.github.io/VFX-Portfolio/project.html?id=gdn)
+[Open the portfolio](https://vinothduraimanickam.github.io/VFX-Portfolio/) · [Example popup](https://vinothduraimanickam.github.io/VFX-Portfolio/?id=gdn#projects)
 
 Static HTML, CSS and JavaScript. No package manager, build command, backend or login is needed to view the site. All paths are relative to this folder. The hero and showreel thumbnail are temporary concept art for the layout. They do not depict work on a credited project.
 
@@ -10,7 +10,7 @@ Static HTML, CSS and JavaScript. No package manager, build command, backend or l
 2. In VS Code choose **File → Open Folder**. Select the folder containing `index.html`.
 3. Install **Live Server** by Ritwick Dey from VS Code Extensions.
 4. Right-click `index.html` and choose **Open with Live Server**. Keep the server running as you edit.
-5. Test a card, **View project**, and the previous and next links. You can also open `project.html?id=gdn` under the same local address.
+5. Open a card, check the credit if available, then press Escape to return to the gallery.
 
 If Python is installed, you can instead open a terminal in this folder, run `python -m http.server 8000` and open [localhost](http://localhost:8000/). Stop with Ctrl+C. Double-clicking HTML files opens a file URL and can block JSON requests.
 
@@ -41,29 +41,17 @@ The site checks available media before showing links. On this GitHub Pages addre
 
 In VS Code, save after editing. On GitHub, open a file, choose the pencil, edit it and choose **Commit changes**. In JSON use double quotes, keep commas between entries and omit the final comma.
 
-- **Name, introduction, biography and section labels** — edit [index.html](index.html). The biography is temporary. Shared header and footer text also appears in [project.html](project.html).
-- **Projects** — edit [data/projects.json](data/projects.json). Array order controls the grid and previous/next navigation. Keep each id unique and stable so shared URLs still work. Check release years, studio names and roles before sending to recruiters. The supplied list is preserved as entered.
+- **Name, introduction, biography and section labels** — edit [index.html](index.html). The biography is temporary.
+- **Projects** — edit [data/projects.json](data/projects.json). Keep IDs unique. Projects appear newest year first and follow the file order within each year.
 - **Skills** — edit [data/skills.json](data/skills.json). The icon field names an SVG in `assets/icons/` without the extension. Replace the supplied monochrome symbols with your preferred local logos if desired.
 - **Experience** — edit [data/experience.json](data/experience.json) in chronological order. A period containing “Present” receives the current position highlight.
 - **Statistics and filters** — set each project’s `category` in `data/projects.json` to `Domestic` or `International`. The showreel counters always count the full list. Experience updates by calendar month from March 2023 in Indian time.
 - **Contact and social icons** — at the top of [js/main.js](js/main.js), fill in the quoted strings in `contact`. Use an email address, phone with country code, location text and full https:// social profile URLs. Leave private fields blank. The header, footer and contact section update from those values.
 - **Colors and type** — see [css/variables.css](css/variables.css). For animation preferences use the device's reduced motion setting.
 
-### Individual project details
+### Project popups
 
-Each project has room for a description, responsibilities, software, stills and clips. Replace the corresponding fields inside an existing entry. Keep the other keys. For example, the following shows the format only. Replace the sample words and paths with verified details and actual uploads.
-
-```json
-{
-  "description": "Your approved project overview",
-  "responsibilities": ["Your confirmed task"],
-  "software": ["NukeX"],
-  "gallery": ["assets/breakdowns/gdn-still-01.jpg"],
-  "videos": ["assets/breakdowns/gdn-shot-01.mp4"]
-}
-```
-
-Leave unknown lists as `[]` and the description as `""`. No software or tasks are automatically attributed to a movie. To link to a project, append `project.html?id=` and the id to the site URL. The card opens a dialog first. Tab moves through controls, Escape closes, and the arrow keys move the comparison sliders.
+Cards and popups show the poster, title, year and category. Set the optional `credit` path to show a clickable screenshot beside the poster in the popup. Share a popup with `?id=gdn#projects` after the site address. Old project links redirect to the gallery. Other project details remain in the data file for your records.
 
 ## 4. Publish to GitHub Pages
 
@@ -73,8 +61,8 @@ Leave unknown lists as `[]` and the description as `""`. No software or tasks ar
 4. Check the **Actions** tab for the Pages deployment. When complete, use **Visit site** on the Pages screen.
 5. For each new asset, open its folder on GitHub, choose **Add file → Upload files**, then commit. Use Git for files larger than the web uploader permits. Compress large videos before publishing. Changes committed to main trigger another deployment.
 
-When moving to a different repository or domain, replace the site address in both HTML heads, robots.txt and sitemap.xml. Update the optional repository listing in js/media.js or disable it by setting onPages to false. Update sitemap.xml if you add or change ids. Some social preview crawlers use the default project metadata because this is a static site. A project subdirectory's robots.txt cannot control the domain root.
+When moving to a different repository or domain, replace the site address in index.html, robots.txt and sitemap.xml. Update the optional repository listing in js/media.js or disable it by setting onPages to false. A project subdirectory's robots.txt cannot control the domain root.
 
 ## Files and dependencies
 
-The five primary scripts handle navigation and contact, animation, projects, comparison galleries and counters. js/media.js shares file checks between the two pages. The local GSAP 3.13.0 distribution includes its license notice and is covered by the [GSAP standard license](https://gsap.com/standard-license/). Local Latin font subsets of Bebas Neue and Inter include their SIL Open Font License notices under assets/fonts.
+The five primary scripts handle navigation and contact, animation, projects, comparison galleries and counters. js/media.js shares file checks across sections. The local GSAP 3.13.0 distribution includes its license notice and is covered by the [GSAP standard license](https://gsap.com/standard-license/). Local Latin font subsets of Bebas Neue and Inter include their SIL Open Font License notices under assets/fonts.

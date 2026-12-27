@@ -1,4 +1,4 @@
-import { readData, make, image, addVideo } from './media.js?v=credits21';
+import { readData, make, image } from './media.js?v=credits21';
 import { onView, reveal } from './animations.js';
 import { initCounters } from './counter.js?v=credits21';
 
@@ -16,11 +16,15 @@ function poster(parent, project, isCard = false) {
   else load();
 }
 
-function projectURL(project) {
-  return 'project.html?id=' + encodeURIComponent(project.id);
+function caption(project, popup = false) {
+  const info = make(popup ? 'div' : 'span', '', 'caption');
+  const title = make(popup ? 'h2' : 'span', project.title + ' – ' + project.year);
+  if (popup) title.id = 'project-heading';
+  info.append(title, make('small', project.category));
+  return info;
 }
 
-function summary(project, full = false) {
+function summary(project) {
   const fragment = document.createDocumentFragment();
   const visuals = make('div', '', 'visuals');
   const left = make('div');
@@ -37,21 +41,7 @@ function summary(project, full = false) {
     link.append(credit);
     visuals.append(link);
   });
-  const title = make(full ? 'h1' : 'h2', project.title);
-  title.id = 'project-heading';
-  const facts = make('dl', '', 'facts');
-  for (const [name, value] of [
-    ['Category', project.category],
-    ['Role', project.role],
-    ['Company', project.company],
-    [full ? 'Overview' : 'Description', project.description || 'Project notes coming soon.'],
-  ]) {
-    if (!value) continue;
-    const item = make('div');
-    item.append(make('dt', name), make('dd', value));
-    facts.append(item);
-  }
-  fragment.append(visuals, title, make('p', project.year, 'release'), facts);
+  fragment.append(visuals, caption(project, true));
   return fragment;
 }
 
@@ -82,7 +72,7 @@ function showGrid(projects, grid) {
   };
   dialog.onkeydown = (event) => {
     if (event.key !== 'Tab') return;
-    const last = content.querySelector('.btn');
+    const last = content.querySelector('.credit') || closeButton;
     if (event.shiftKey && document.activeElement === closeButton) {
       event.preventDefault();
       last.focus();
@@ -126,15 +116,12 @@ function showGrid(projects, grid) {
     button.dataset.category = project.category;
     button.dataset.year = String(project.year);
     button.setAttribute('aria-label', [project.title, project.year, project.category].join(', '));
-    poster(button, project, true);
-    const caption = make('span', project.title, 'caption');
-    caption.append(make('small', project.year));
-    button.append(caption);
+    const frame = make('span', '', 'poster-frame');
+    poster(frame, project, true);
+    button.append(frame, caption(project));
     button.onclick = () => {
       opener = button;
-      const more = make('a', 'View project →', 'btn primary');
-      more.href = projectURL(project);
-      content.replaceChildren(summary(project), more);
+      content.replaceChildren(summary(project));
       dialog.showModal();
       dialog.scrollTop = 0;
       closeButton.focus({ preventScroll: true });
@@ -145,74 +132,23 @@ function showGrid(projects, grid) {
   initCounters(counts);
 }
 
-async function showDetail(projects, detail) {
-  const id = new URLSearchParams(location.search).get('id');
-  const index = projects.findIndex((p) => p.id === id);
-  const project = projects[index];
-  if (!project) {
-    detail.replaceChildren(make('h1', 'Project not found'), make('p', 'Choose a title from All projects.'));
-    return;
-  }
-  document.title = project.title + ' | Vinoth Duraimanickam';
-  const description = [project.title, project.year, project.role, project.company].filter(Boolean).join(' · ');
-  document.querySelector('meta[name="description"]').content = description;
-  document.querySelector('[property="og:title"]').content = document.title;
-  document.querySelector('[property="og:description"]').content = description;
-  document.querySelector('[property="og:url"]').content = new URL(projectURL(project), location.href).href;
-  detail.replaceChildren(summary(project, true));
-  const extras = make('div', '', 'extras');
-  detail.append(extras);
-  for (const [field, label] of [
-    ['responsibilities', 'Responsibilities'],
-    ['software', 'Software used'],
-    ['gallery', 'Gallery'],
-    ['videos', 'Breakdown videos'],
-  ]) {
-    const panel = make('div');
-    panel.append(make('h3', label));
-    extras.append(panel);
-    const values = project[field] || [];
-    const media = field === 'gallery' || field === 'videos';
-    const box = make(media ? 'div' : 'ul', '', media ? 'media-grid' : '');
-    panel.append(box);
-    if (!media) {
-      values.forEach((value) => box.append(make('li', value)));
-    } else {
-      for (const file of values) {
-        if (field === 'videos') await addVideo(box, file, project.title + ' breakdown');
-        else {
-          const img = await image(file, project.title + ' gallery still ' + (box.childElementCount + 1));
-          if (!img) continue;
-          const link = make('a');
-          link.href = file;
-          link.append(img);
-          box.append(link);
-        }
-      }
-    }
-    if (!box.childElementCount)
-      box.replaceWith(make('p', media ? 'No media published yet.' : 'Details pending.'));
-  }
-  for (const step of [-1, 1]) {
-    const target = projects[(index + step + projects.length) % projects.length];
-    const link = make('a');
-    link.href = projectURL(target);
-    link.append(make('small', step < 0 ? '← Previous project' : 'Next project →'), target.title);
-    document.querySelector('#adjacent').append(link);
-  }
-}
-
 export async function initProjects() {
   const grid = document.querySelector('#posters');
-  const detail = document.querySelector('#detail');
   try {
     const projects = await readData('projects');
     // Stable sort keeps the original order within each release year.
     projects.sort((a, b) => b.year - a.year);
-    if (grid) showGrid(projects, grid);
-    else await showDetail(projects, detail);
+    showGrid(projects, grid);
+    // Previously shared project links open the same popup as a gallery click.
+    const id = new URLSearchParams(location.search).get('id');
+    const index = projects.findIndex(project => project.id === id);
+    if (index >= 0) {
+      const card = grid.querySelectorAll('.poster')[index];
+      card.scrollIntoView({ block: 'center' });
+      card.click();
+    }
   } catch {
-    (grid || detail).textContent =
+    grid.textContent =
       'Unable to load projects. Open this site through a web server and refresh.';
   }
 }
