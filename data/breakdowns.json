@@ -1,0 +1,32 @@
+[
+  {
+    "id": "object-removal",
+    "name": "Object Removal",
+    "description": "Rebuild background detail hidden by unwanted objects."
+  },
+  {
+    "id": "wire-removal",
+    "name": "Wire Removal",
+    "description": "Restore moving edges and textures behind stunt wires."
+  },
+  {
+    "id": "rig-removal",
+    "name": "Rig Removal",
+    "description": "Replace support rigs while retaining natural shadows."
+  },
+  {
+    "id": "marker-cleanup",
+    "name": "Marker Cleanup",
+    "description": "Remove tracking points without disturbing the surface underneath."
+  },
+  {
+    "id": "reflection-removal",
+    "name": "Reflection Removal",
+    "description": "Isolate unwanted reflections and preserve changes in light."
+  },
+  {
+    "id": "beauty-cleanup",
+    "name": "Beauty Cleanup",
+    "description": "Refine fine details while retaining skin texture in motion."
+  }
+]

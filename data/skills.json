@@ -1,0 +1,22 @@
+[
+  {
+    "name": "NukeX",
+    "icon": "nukex",
+    "description": "Compositing, clean plate assembly and matching grain, edges and motion blur."
+  },
+  {
+    "name": "Silhouette",
+    "icon": "silhouette",
+    "description": "Frame-by-frame paint, fine edge repairs and detailed beauty cleanup."
+  },
+  {
+    "name": "Mocha Pro",
+    "icon": "mocha-pro",
+    "description": "Planar tracking, stabilization and placing patches on moving surfaces."
+  },
+  {
+    "name": "Blender",
+    "icon": "blender",
+    "description": "3D scene layout, lighting and rendering for visual effects."
+  }
+]
