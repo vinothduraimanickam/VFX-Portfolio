@@ -33,7 +33,7 @@ Only publish material you have permission to show. Files and their history in th
 
 For example, upload `assets/posters/madharasi.jpg` and optionally `assets/credit/madharasi.jpg`. See [projects.json](data/projects.json) for every exact name. A folder's `.gitkeep` just keeps that folder in Git. You can leave it in place.
 
-Category names are `object-removal`, `wire-removal`, `rig-removal`, `marker-cleanup`, `reflection-removal` and `beauty-cleanup`. To replace the first slider demo, add both `assets/breakdowns/object-removal-before.jpg` and `assets/breakdowns/object-removal-after.jpg`. Edit labels or text in [breakdowns.json](data/breakdowns.json).
+Category names are `object-removal`, `reflection-removal`, `de-aging`, `chroma-keying`, `2d-compositing` and `3d-compositing`. To replace the first slider demo, add both `assets/breakdowns/object-removal-before.jpg` and `assets/breakdowns/object-removal-after.jpg`. Edit labels or text in [breakdowns.json](data/breakdowns.json).
 
 The site checks available media before showing links. On this GitHub Pages address it can read the public repository file list once per page. Locally it uses directory listings where available. Without listings it checks individual paths, so absent optional files may appear as 404 requests in developer tools. All actual media is loaded from the site. If a new file is missing, verify the case, wait for the Pages deployment and refresh.
 

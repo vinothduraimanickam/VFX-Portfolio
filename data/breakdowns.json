@@ -5,28 +5,28 @@
     "description": "Rebuild background detail hidden by unwanted objects."
   },
   {
-    "id": "wire-removal",
-    "name": "Wire Removal",
-    "description": "Restore moving edges and textures behind stunt wires."
-  },
-  {
-    "id": "rig-removal",
-    "name": "Rig Removal",
-    "description": "Replace support rigs while retaining natural shadows."
-  },
-  {
-    "id": "marker-cleanup",
-    "name": "Marker Cleanup",
-    "description": "Remove tracking points without disturbing the surface underneath."
-  },
-  {
     "id": "reflection-removal",
     "name": "Reflection Removal",
     "description": "Isolate unwanted reflections and preserve changes in light."
   },
   {
-    "id": "beauty-cleanup",
-    "name": "Beauty Cleanup",
-    "description": "Refine fine details while retaining skin texture in motion."
+    "id": "de-aging",
+    "name": "De-aging / Beauty Touch-up",
+    "description": "Soften age lines while preserving skin texture and facial expressions."
+  },
+  {
+    "id": "chroma-keying",
+    "name": "Green Screen / Chroma Keying",
+    "description": "Preserve fine hair detail and remove green spill around the subject."
+  },
+  {
+    "id": "2d-compositing",
+    "name": "2D Compositing",
+    "description": "Blend separate layers by matching motion, color and grain."
+  },
+  {
+    "id": "3d-compositing",
+    "name": "3D Compositing",
+    "description": "Integrate CG renders into live footage with matching light and shadows."
   }
 ]
