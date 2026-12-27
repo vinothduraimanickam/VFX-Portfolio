@@ -64,9 +64,10 @@ function compare(item, i) {
     card,
     async () => {
       const root = 'assets/breakdowns/' + item.id;
+      const extension = item.imageFormat || 'jpg';
       const [a, b] = await Promise.all([
-        image(root + '-before.jpg', item.name + ' before', 'before'),
-        image(root + '-after.jpg', item.name + ' after'),
+        image(root + '-before.' + extension, item.name + ' before', 'before'),
+        image(root + '-after.' + extension, item.name + ' after'),
       ]);
       if (a && b) {
         after.replaceWith(b);

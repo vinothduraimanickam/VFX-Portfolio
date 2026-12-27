@@ -12,7 +12,8 @@
   {
     "id": "de-aging",
     "name": "De-aging / Beauty Touch-up",
-    "description": "Soften age lines while preserving skin texture and facial expressions."
+    "description": "Soften age lines while preserving skin texture and facial expressions.",
+    "imageFormat": "webp"
   },
   {
     "id": "chroma-keying",
@@ -22,7 +23,8 @@
   {
     "id": "2d-compositing",
     "name": "2D Compositing",
-    "description": "Blend separate layers by matching motion, color and grain."
+    "description": "Blend separate layers by matching motion, color and grain.",
+    "imageFormat": "webp"
   },
   {
     "id": "3d-compositing",
