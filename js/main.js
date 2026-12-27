@@ -1,15 +1,15 @@
 import { initProjects } from './projects.js?v=credits21';
 import { animateHome, reveal, onView } from './animations.js';
 import { initGallery } from './gallery.js';
-import { available, image, readData, make } from './media.js?v=credits21';
+import { available, readData, make } from './media.js?v=credits21';
 
 // Add public values here. Use full https:// links for social profiles.
 const contact = {
-  email: '',
-  phone: '',
+  email: 'vinothduraimanickam@gmail.com',
+  phone: '+918925673730',
   location: '',
-  instagram: '',
-  linkedin: '',
+  instagram: 'https://www.instagram.com/vinoth.vfx/',
+  linkedin: 'https://www.linkedin.com/in/vinothduraimanickam/',
 };
 const reelPath = 'assets/showreel/showreel.mp4';
 const resumePath = 'assets/resume/resume.pdf';
@@ -96,10 +96,19 @@ function initContact() {
         key === 'email' ? 'mailto:' + value : key === 'phone' ? 'tel:' + value.replace(/[^\d+]/g, '') : value;
     node.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[key]}"/></svg>`;
     node.setAttribute('aria-label', social ? label : label + ' ' + value);
+    if (social) {
+      node.target = '_blank';
+      node.rel = 'noopener noreferrer';
+    }
     if (social || key === 'email')
       document.querySelectorAll('.socials').forEach((row) => row.append(node.cloneNode(true)));
     const text = make('span');
-    text.append(make('small', label), social ? 'View profile ↗' : value);
+    if (social) {
+      node.className = 'btn network';
+      text.textContent = label + ' ↗';
+    } else {
+      text.append(make('small', label), value);
+    }
     node.append(text);
     holder?.append(node);
   }
@@ -141,7 +150,9 @@ async function initReel() {
   };
 }
 async function initResume() {
-  if (!(await available(resumePath))) return;
+  try {
+    if (!(await fetch(resumePath, { method: 'HEAD' })).ok) return;
+  } catch { return; }
   document.querySelectorAll('.download,#open-pdf').forEach((a) => {
     a.href = resumePath;
     a.hidden = false;
@@ -197,15 +208,6 @@ if (document.querySelector('.hero')) {
   reveal(document.querySelectorAll('section h2,.reel-row,.bio,.resume-box'));
   initReel();
   initResume();
-  const profile = document.querySelector('.profile');
-  onView(
-    profile,
-    async () => {
-      const photo = await image('assets/profile/profile.jpg', 'Vinoth Duraimanickam');
-      if (photo) profile.replaceChildren(photo);
-    },
-    '300px',
-  );
   Promise.all([
     credits,
     initGallery(),

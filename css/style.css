@@ -1018,3 +1018,11 @@ dialog::backdrop {
   #filters { gap: 5px; }
   #filters button { font-size: 14px; padding-inline: .42em; flex: auto; }
 }
+
+#contacts { align-items: center; gap: 1.35em; }
+#contacts .network { order: 1; min-width: 9em; }
+#contacts .network:hover svg { color: inherit; }
+@media (max-width: 720px) {
+  #contacts { align-items: stretch; }
+  #contacts .network { width: 100%; }
+}
