@@ -1,7 +1,7 @@
 import { initProjects } from './projects.js?v=credits21';
 import { animateHome, reveal, onView } from './animations.js';
 import { initGallery } from './gallery.js';
-import { available, readData, make } from './media.js?v=credits21';
+import { available, readData, make } from './media.js?v=career4';
 
 // Add public values here. Use full https:// links for social profiles.
 const contact = {
