@@ -264,7 +264,39 @@
 }
 @media (max-width: 540px) {
   #comparisons {
-    grid-template-columns: 1fr;
+    gap: clamp(8px, 2.4vw, 12px);
+  }
+  .breakdown .copy {
+    padding: clamp(8px, 2.6vw, 14px);
+    overflow-wrap: anywhere;
+  }
+  .breakdown h3 {
+    font-size: clamp(17px, 4.6vw, 21px);
+    letter-spacing: 0.025em;
+  }
+  .breakdown p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .breakdown .demo {
+    letter-spacing: 0.03em;
+    margin-top: 0.65em;
+  }
+  .compare span {
+    bottom: 4px;
+    padding: 2px 4px;
+    font-size: 12px;
+  }
+  .compare .left {
+    left: 4px;
+  }
+  .compare .right {
+    right: 4px;
+  }
+  .compare .divider:after {
+    width: 26px;
+    height: 26px;
+    font-size: 15px;
   }
   .skill {
     padding: 14px;
