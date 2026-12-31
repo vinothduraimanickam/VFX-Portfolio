@@ -1,4 +1,4 @@
-import { initProjects } from './projects.js?v=cards1';
+import { initProjects } from './projects.js?v=yearrows1';
 import { animateHome, reveal, onView } from './animations.js';
 import { initGallery } from './gallery.js';
 import { available, readData, make } from './media.js?v=career4';

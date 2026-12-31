@@ -99,17 +99,23 @@ function showGrid(projects, grid) {
       }
       for (const heading of grid.querySelectorAll('.project-year')) {
         heading.hidden = !years.has(heading.textContent);
+        const row = heading.nextElementSibling;
+        row.hidden = heading.hidden;
+        row.scrollLeft = 0;
       }
     };
     filters.append(filter);
   }
-  let year;
+  let year, row;
   for (const project of projects) {
     if (project.year !== year) {
       year = project.year;
       const heading = make('h3', year, 'project-year');
       heading.id = 'year-' + year;
-      grid.append(heading);
+      row = make('div', '', 'poster-row');
+      row.setAttribute('role', 'group');
+      row.setAttribute('aria-labelledby', heading.id);
+      grid.append(heading, row);
     }
     const button = make('button', '', 'poster');
     button.setAttribute('aria-haspopup', 'dialog');
@@ -126,9 +132,9 @@ function showGrid(projects, grid) {
       dialog.scrollTop = 0;
       closeButton.focus({ preventScroll: true });
     };
-    grid.append(button);
+    row.append(button);
   }
-  reveal(grid.children);
+  reveal(grid.querySelectorAll('.project-year, .poster'));
   initCounters(counts);
 }
 

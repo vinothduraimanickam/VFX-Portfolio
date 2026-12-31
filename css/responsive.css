@@ -1,3 +1,6 @@
+.poster-row {
+  display: contents;
+}
 @media (min-aspect-ratio: 23/10) {
   .hero {
     min-height: max(100svh, 39vw);
@@ -161,12 +164,31 @@
   .bar .socials {
     display: none;
   }
-  /* Keep the three columns inherited from the 1023px breakpoint. */
   .poster-grid {
-    gap: clamp(6px, 2vw, 12px);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .poster-row {
+    display: flex;
+    gap: 10px;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    padding-block: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--edge) transparent;
+  }
+  .poster-row .poster {
+    flex: 0 0 calc(42% - 8px);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .poster-row .poster:focus-visible {
+    outline-offset: -3px;
   }
   .poster .caption {
-    font-size: clamp(13px, 3.6vw, 18px);
+    font-size: clamp(15px, 4vw, 19px);
     letter-spacing: 0.015em;
     padding: 0.5em 5%;
   }
