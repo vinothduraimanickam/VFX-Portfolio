@@ -37,6 +37,8 @@ export function animateHome() {
     spark.style.cssText = `top:${Math.random() * 100}%;left:${Math.random() * 98}%;animation-delay:-${Math.random() * 14}s`;
     particles.append(spark);
   }
+  const art = hero.querySelector('.art img');
+  gsap.from(art, { scale: 1.055, opacity: 0.3, duration: 1.5, ease: 'power2.out' });
   gsap.from('.hero h1 span,.hero .role,.intro,.hero .actions', {
     y: 22,
     opacity: 0,
@@ -45,4 +47,14 @@ export function animateHome() {
     ease: 'power3.out',
     clearProps: 'transform,opacity',
   });
+  const layer = hero.querySelector('.art');
+  const move = gsap.quickTo(layer, 'y', { duration: 0.35, ease: 'power2.out' });
+  addEventListener(
+    'scroll',
+    () => {
+      if (scrollY < hero.offsetHeight + 100) move(reduced.matches || innerWidth < 900 ? 0 : scrollY * 0.055);
+    },
+    { passive: true },
+  );
+  reduced.addEventListener('change', () => move(0));
 }

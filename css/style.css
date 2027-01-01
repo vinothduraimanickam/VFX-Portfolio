@@ -2,7 +2,7 @@
   box-sizing: border-box;
 }
 html {
-  scroll-padding-block: 12px var(--dock-space);
+  scroll-padding-top: calc(var(--bar) + 10px);
   scroll-behavior: smooth;
   accent-color: var(--gold);
 }
@@ -120,21 +120,19 @@ p {
   color: #000;
 }
 .site-header {
-  position: absolute;
+  position: fixed;
   inset: 0 0 auto;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  height: calc(var(--bar) + env(safe-area-inset-top, 0px));
-  padding-top: env(safe-area-inset-top, 0px);
-  width: var(--content);
-  margin: auto;
-  pointer-events: none;
+  z-index: 10;
+  border-bottom: 1px solid transparent;
+  background: linear-gradient(#000b, transparent);
 }
-.site-header .brand {
-  pointer-events: auto;
-  text-shadow: 0 1px 6px #000, 0 1px 16px #000;
+.scrolled,
+.site-header.expanded {
+  background: rgb(8 8 8/0.9);
+  backdrop-filter: blur(18px);
+  border-color: var(--line);
 }
+.bar,
 footer {
   width: min(93%, 2100px);
   display: flex;
@@ -142,6 +140,9 @@ footer {
   justify-content: space-between;
   gap: var(--gap);
   margin: auto;
+}
+.bar {
+  height: var(--bar);
 }
 .brand {
   display: block;
@@ -159,19 +160,47 @@ footer {
   font: 400 0.43em/1.1 var(--body);
   letter-spacing: 0.35em;
 }
+#navigation,
 .socials {
   display: flex;
   align-items: center;
 }
+#navigation {
+  gap: clamp(18px, 2.05vw, 50px);
+}
+#navigation a,
 .role {
   font-weight: 700;
   text-transform: uppercase;
 }
-.socials:empty {
+#navigation a {
+  font-size: clamp(11px, 0.9vw, 17px);
+  letter-spacing: 0.045em;
+  position: relative;
+  line-height: var(--bar);
+}
+#navigation a[aria-current] {
+  color: var(--gold);
+}
+#navigation a:after {
+  content: '';
+  position: absolute;
+  inset: auto -5% 12%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+}
+#navigation a[aria-current]:after,
+#navigation a:hover:after {
+  transform: scaleX(1);
+}
+.socials:empty,
+#menu {
   display: none;
 }
 .socials a,
 .top span,
+#menu,
 .close {
   width: 44px;
   height: 44px;
@@ -737,7 +766,7 @@ footer {
 }
 footer {
   border-top: 1px solid var(--line);
-  padding: 2em 0 var(--dock-space);
+  padding: 2em 0;
   flex-wrap: wrap;
 }
 footer .brand {
@@ -778,6 +807,7 @@ dialog:not(:has(.credit)) {
 }
 dialog::backdrop {
   background: rgb(0 0 0/0.86);
+  backdrop-filter: blur(8px);
 }
 .dialog-inner {
   padding: clamp(14px, 2.2vw, 34px);
@@ -912,4 +942,8 @@ dialog::backdrop {
   height: auto;
   left: -.624em;
   top: -.878em;
+}
+@media (min-width: 1024px) and (max-width: 1140px) {
+  .bar #navigation { gap: 1.1vw; }
+  .bar .socials a { width: 34px; }
 }

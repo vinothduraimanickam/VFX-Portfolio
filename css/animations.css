@@ -3,7 +3,11 @@
   button,
   .poster,
   .skill,
-  .breakdown {
+  .breakdown,
+  #navigation,
+  #navigation a:after,
+  #menu i,
+  .site-header {
     transition:
       color 0.2s,
       background-color 0.24s,

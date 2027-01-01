@@ -16,10 +16,68 @@
   .poster-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+  #navigation {
+    gap: 1.5vw;
+  }
 }
 @media (max-width: 1023px) {
   :root {
     --content: 90%;
+  }
+  .bar {
+    width: var(--content);
+  }
+  #menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    order: 3;
+    margin-left: auto;
+  }
+  #menu i {
+    height: 2px;
+    width: 26px;
+    background: var(--gold);
+  }
+  .expanded #menu i:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .expanded #menu i:nth-child(2) {
+    opacity: 0;
+  }
+  .expanded #menu i:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+  #navigation {
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(100vw, 400px);
+    max-height: calc(100dvh - var(--bar));
+    overflow-y: auto;
+    background: #0b0b0bfa;
+    padding: 10px 6vw 20px;
+    transform: translateX(100%);
+    visibility: hidden;
+    gap: 0;
+    border-bottom: 1px solid var(--edge);
+  }
+  .expanded #navigation {
+    visibility: visible;
+    transform: none;
+  }
+  #navigation a {
+    font-size: 14px;
+    line-height: clamp(45px, 7vh, 65px);
+  }
+  #navigation a:after {
+    inset: auto auto 4px 0;
+    width: 36px;
   }
   .art img {
     object-position: 61% center;
@@ -102,6 +160,9 @@
 @media (max-width: 720px) {
   :root {
     --bar: 62px;
+  }
+  .bar .socials {
+    display: none;
   }
   .poster-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -274,7 +335,6 @@
   .caption {
     font-size: 23px;
   }
-  .site-header .brand,
   footer .brand {
     font-size: 17px;
   }

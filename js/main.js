@@ -1,6 +1,5 @@
-import { initLenses } from './lens.js';
 import { initProjects } from './projects.js?v=yearrows1';
-import { animateHome, reveal, onView } from './animations.js?v=still1';
+import { animateHome, reveal, onView } from './animations.js';
 import { initGallery } from './gallery.js';
 import { available, readData, make } from './media.js?v=career4';
 
@@ -15,16 +14,38 @@ const contact = {
 const reelPath = 'assets/showreel/showreel.mp4';
 
 function initNavigation() {
+  const bar = document.querySelector('header');
+  const menu = document.querySelector('#menu');
   const nav = document.querySelector('#navigation');
   const links = [...nav.querySelectorAll('a')];
   const sections = links.map((a) => document.getElementById(a.hash.slice(1))).filter(Boolean);
+  function expand(open) {
+    bar.classList.toggle('expanded', open);
+    menu.setAttribute('aria-expanded', String(open));
+  }
+  menu.onclick = () => expand(!bar.classList.contains('expanded'));
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target)) expand(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && bar.classList.contains('expanded')) {
+      expand(false);
+      menu.focus();
+    }
+  });
+  bar.addEventListener('focusout', (e) => {
+    if (!bar.contains(e.relatedTarget)) expand(false);
+  });
+  const desktop = matchMedia('(min-width:1024px)');
+  desktop.onchange = () => expand(false);
   let pending = false;
   function scrollState() {
     pending = false;
+    bar.classList.toggle('scrolled', scrollY > 15);
     if (!sections.length) return;
     const bottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 3;
     const active = sections
-      .filter((section) => section.getBoundingClientRect().top <= Math.min(130, innerHeight * 0.20))
+      .filter((section) => section.getBoundingClientRect().top <= bar.offsetHeight + innerHeight * 0.16)
       .pop();
     let id = bottom ? 'contact' : active?.id || 'home';
     // The final short sections can share a viewport.
@@ -35,7 +56,6 @@ function initNavigation() {
       document.getElementById(hash).getBoundingClientRect().top >= 0
     )
       id = hash;
-    nav.style.setProperty('--active', links.findIndex(a => a.hash === '#' + id));
     for (const a of links) {
       if (a.hash === '#' + id) a.setAttribute('aria-current', 'location');
       else a.removeAttribute('aria-current');
@@ -155,24 +175,6 @@ function job(item) {
   if (item.company) li.append(make('p', item.company));
   return li;
 }
-function initReflections() {
-  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  let frame;
-  document.addEventListener('pointermove', (event) => {
-    if (!enabled.matches || event.pointerType === 'touch') return;
-    cancelAnimationFrame(frame);
-    const surface = event.target.closest('#navigation, .btn, .skill, .stats > div, #filters button, .poster, .breakdown');
-    if (!surface) return;
-    frame = requestAnimationFrame(() => {
-      const rect = surface.getBoundingClientRect();
-      surface.style.setProperty('--light-x', (event.clientX - rect.left) + 'px');
-      surface.style.setProperty('--light-y', (event.clientY - rect.top) + 'px');
-    });
-  }, { passive: true });
-}
-
-initReflections();
-initLenses();
 document.querySelector('.year').textContent = new Date().getFullYear();
 initContact();
 initNavigation();
