@@ -1,5 +1,5 @@
 import { initProjects } from './projects.js?v=yearrows1';
-import { animateHome, reveal, onView } from './animations.js';
+import { animateHome, reveal, onView } from './animations.js?v=still1';
 import { initGallery } from './gallery.js';
 import { available, readData, make } from './media.js?v=career4';
 
@@ -175,6 +175,23 @@ function job(item) {
   if (item.company) li.append(make('p', item.company));
   return li;
 }
+function initReflections() {
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let frame;
+  document.addEventListener('pointermove', (event) => {
+    if (!enabled.matches || event.pointerType === 'touch') return;
+    cancelAnimationFrame(frame);
+    const surface = event.target.closest('.bar, .btn, .skill, .stats > div, #filters button, .poster, .breakdown');
+    if (!surface) return;
+    frame = requestAnimationFrame(() => {
+      const rect = surface.getBoundingClientRect();
+      surface.style.setProperty('--light-x', (event.clientX - rect.left) + 'px');
+      surface.style.setProperty('--light-y', (event.clientY - rect.top) + 'px');
+    });
+  }, { passive: true });
+}
+
+initReflections();
 document.querySelector('.year').textContent = new Date().getFullYear();
 initContact();
 initNavigation();

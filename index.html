@@ -10,7 +10,7 @@
   <meta property="og:description" content="Prep, paint and compositing for film and television. Explore credits and shot breakdowns.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vinothduraimanickam.github.io/VFX-Portfolio/">
-  <meta property="og:image" content="https://vinothduraimanickam.github.io/VFX-Portfolio/assets/hero/hero.webp">
+  <meta property="og:image" content="https://vinothduraimanickam.github.io/VFX-Portfolio/assets/hero/bumblebee.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico?v=vd1">
   <link rel="preload" as="font" type="font/woff" crossorigin href="assets/fonts/BebasNeue_400Regular.woff">
@@ -18,11 +18,12 @@
   <link rel="stylesheet" href="css/style.css?v=contact2">
   <link rel="stylesheet" href="css/responsive.css?v=breakdowns2">
   <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/glass.css?v=1">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"Person","name":"Vinoth Duraimanickam","jobTitle":["Prep/Paint Artist","Compositing Artist"],"url":"https://vinothduraimanickam.github.io/VFX-Portfolio/","knowsAbout":["NukeX","Silhouette","Mocha Pro","Blender"]}
   </script>
   <script defer src="js/gsap.min.js"></script>
-  <script type="module" src="js/main.js?v=yearrows1"></script>
+  <script type="module" src="js/main.js?v=glass1"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +45,18 @@
   </header>
   <main id="main">
     <section id="home" class="hero" aria-labelledby="name">
-      <div class="art"><img src="assets/hero/hero.webp" fetchpriority="high" width="1962" height="801" alt=""></div>
+      <!-- Warm only the cool highlights to match the portfolio palette. -->
+      <svg aria-hidden="true" style="position:absolute;width:0;height:0">
+        <defs>
+          <filter id="amber-optics" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+            <feColorMatrix values="0 0 1 0 0  -.4 1 .4 0 0  0 0 0 0 0  0 0 0 1 0" result="gold"/>
+            <feBlend in="SourceGraphic" in2="gold" mode="lighten" result="warm"/>
+            <feColorMatrix in="SourceGraphic" values="0 0 0 0 1  0 0 0 0 1  .92 0 .08 0 0  0 0 0 1 0" result="limit"/>
+            <feBlend in="warm" in2="limit" mode="darken"/>
+          </filter>
+        </defs>
+      </svg>
+      <div class="art"><img src="assets/hero/bumblebee.jpg" fetchpriority="high" width="1024" height="576" alt=""></div>
       <div class="embers" aria-hidden="true"></div>
       <div class="wrap">
         <h1 id="name"><span>Vinoth</span> <span>Duraimanickam</span></h1>
