@@ -2,7 +2,7 @@
 
 [Open the portfolio](https://vinothduraimanickam.github.io/VFX-Portfolio/) · [Example popup](https://vinothduraimanickam.github.io/VFX-Portfolio/?id=gdn#projects)
 
-Static HTML, CSS and JavaScript. No package manager, build command, backend or login is needed to view the site. All paths are relative to this folder. The decorative hero uses [Bumblebee artwork from Prime Video](https://www.primevideo.com/detail/Bumblebee/0MF9KOVFB0VKF1H4FKMYLC11DT). The showreel thumbnail is temporary concept art. Neither is a project credit.
+Static HTML, CSS and JavaScript. No package manager, build command, backend or login is needed to view the site. All paths are relative to this folder. The hero and showreel thumbnail are temporary concept art for the layout. They do not depict work on a credited project.
 
 ## 1. Preview the website on your computer
 
@@ -20,7 +20,7 @@ Only publish material you have permission to show. Files and their history in th
 
 | Local path | What to supply |
 | --- | --- |
-| `assets/hero/bumblebee.jpg` | Replace the full-bleed artwork. Use a wide shot with a dark left half and place the subject near the right third. |
+| `assets/hero/hero.webp` | Replace the full-bleed artwork. Use a wide shot with a dark left half and place the subject near the right third. |
 | `assets/showreel/thumbnail.webp` | Replace the preview art. Keep the center clear for the play button. |
 | `assets/showreel/showreel.mp4` | Add your reel. H.264 with AAC audio and web fast-start is a good choice. The player loads video on demand. |
 | `assets/posters/<id>.jpg` | One portrait poster per film. Use 3:4, for example 900 × 1200. The same file appears on the card, in the dialog and on the detail page. |
